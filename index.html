@@ -561,8 +561,8 @@
       <div class="filtro-estado">
         <select id="select-filtro-estado" aria-label="Filtrar por estado">
           <option value="todos">Todos los estados</option>
-          <option value="obtenidos">Solo Obtenidos (41)</option>
-          <option value="faltantes">Solo Faltantes (16)</option>
+          <option value="obtenidos">Solo Obtenidos (43)</option>
+          <option value="faltantes">Solo Faltantes (14)</option>
         </select>
       </div>
 
@@ -636,10 +636,10 @@
       {
         id: "espiritu-4",
         nombre: "#4 Bananín Huesudo Dorado",
-        descripcion: "Marca eliminaciones en el mapa. ¡El radio de efecto aumenta con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones.",
-        rareza: "Sin descubrir",
+        descripcion: "Marca eliminaciones en el mapa. ¡El radio de efecto aumenta con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones. (Nivel 1).",
+        rareza: "Especial",
         imagen: "imagenes/espiritu-4.png",
-        obtenido: false
+        obtenido: true
       },
       {
         id: "espiritu-5",
@@ -892,10 +892,10 @@
       {
         id: "espiritu-36",
         nombre: "#36 Calamarín Dorado",
-        descripcion: "Despliega una bomba de humo curativa cuando tienes poca vida. ¡Reduce el tiempo de recarga y aumenta la curación con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones.",
-        rareza: "Sin descubrir",
+        descripcion: "Despliega una bomba de humo curativa cuando tienes poca vida. ¡Reduce el tiempo de recarga y aumenta la curación con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones. (Nivel 3).",
+        rareza: "Especial",
         imagen: "imagenes/espiritu-36.png",
-        obtenido: false
+        obtenido: true
       },
       {
         id: "espiritu-37",
@@ -1238,6 +1238,12 @@
       totalObtenidosEl.textContent = totalObtenidosFijos;
       totalFaltantesEl.textContent = totalFaltantesFijos;
       totalGeneralEl.textContent = espiritus.length;
+
+      // Actualizar automáticamente los números del menú selector de estado
+      const optObt = selectFiltroEstado.querySelector('option[value="obtenidos"]');
+      const optFalt = selectFiltroEstado.querySelector('option[value="faltantes"]');
+      if (optObt) optObt.textContent = `Solo Obtenidos (${totalObtenidosFijos})`;
+      if (optFalt) optFalt.textContent = `Solo Faltantes (${totalFaltantesFijos})`;
 
       // Contadores dinámicos por sección según filtro activo
       contadorObtenidosEl.textContent = obtenidos.length;
