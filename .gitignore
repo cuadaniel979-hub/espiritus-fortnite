@@ -1,0 +1,13 @@
+# Archivos y carpetas del sistema / temporales
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+
+# Archivos de respaldo y scripts temporales
+*.bak
+*backup*
+
+# Entorno de pruebas o carpetas locales de trabajo
+scratch/
