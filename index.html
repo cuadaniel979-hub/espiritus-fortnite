@@ -561,8 +561,8 @@
       <div class="filtro-estado">
         <select id="select-filtro-estado" aria-label="Filtrar por estado">
           <option value="todos">Todos los estados</option>
-          <option value="obtenidos">Solo Obtenidos (43)</option>
-          <option value="faltantes">Solo Faltantes (14)</option>
+          <option value="obtenidos">Solo Obtenidos (51)</option>
+          <option value="faltantes">Solo Faltantes (6)</option>
         </select>
       </div>
 
@@ -575,6 +575,7 @@
           <option value="Épico">Épico</option>
           <option value="Legendario">Legendario</option>
           <option value="Mítico">Mítico</option>
+          <option value="Sin descubrir">Sin descubrir</option>
         </select>
       </div>
 
@@ -620,7 +621,7 @@
       {
         id: "espiritu-2",
         nombre: "#2 Bananín Huesudo Afortunado",
-        descripcion: "Marca eliminaciones en el mapa. ¡El radio de efecto aumenta con cada subida de nivel!\n\nEfecto adicional: Revelar cofres cercanos. (Nivel 2).",
+        descripcion: "Marca eliminaciones en el mapa. ¡El radio de efecto aumenta con cada subida de nivel!\n\nEfecto adicional: Revelar cofres cercanos. (Nivel 3).",
         rareza: "Especial",
         imagen: "imagenes/espiritu-2.png",
         obtenido: true
@@ -660,7 +661,7 @@
       {
         id: "espiritu-7",
         nombre: "#7 Plumitas Maldito",
-        descripcion: "Aumenta la velocidad de recarga, con la posibilidad de que al recargar recuperes munición usada. ¡Recarga más rápido y obtén más probabilidades de recuperar munición con cada subida de nivel!\n\nEfecto adicional: Aumenta la probabilidad de encontrar variantes de espíritu raras, pero el agua te inflige daño. (Nivel 4).",
+        descripcion: "Aumenta la velocidad de recarga, con la posibilidad de que al recargar recuperes munición usada. ¡Recarga más rápido y obtén más probabilidades de recuperar munición con cada subida de nivel!\n\nEfecto adicional: Aumenta la probabilidad de encontrar variantes de espíritu raras, pero el agua te inflige daño. (Nivel 1).",
         rareza: "Especial",
         imagen: "imagenes/espiritu-7.png",
         obtenido: true
@@ -668,7 +669,7 @@
       {
         id: "espiritu-8",
         nombre: "#8 Plumitas Dorado",
-        descripcion: "Aumenta la velocidad de recarga, con la posibilidad de que al recargar recuperes munición usada. ¡Recarga más rápido y obtén más probabilidades de recuperar munición con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones. (Nivel 1).",
+        descripcion: "Aumenta la velocidad de recarga, con la posibilidad de que al recargar recuperes munición usada. ¡Recarga más rápido y obtén más probabilidades de recuperar munición con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones. (Nivel 4).",
         rareza: "Especial",
         imagen: "imagenes/espiritu-8.png",
         obtenido: true
@@ -732,10 +733,10 @@
       {
         id: "espiritu-16",
         nombre: "#16 Orientador Dorado",
-        descripcion: "Revela espíritus que estén cerca y otorga más objetos al abrir cofres enterrados. ¡El radio de detección de espíritus aumenta con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones.",
-        rareza: "Sin descubrir",
+        descripcion: "Revela espíritus que estén cerca y otorga más objetos al abrir cofres enterrados. ¡El radio de detección de espíritus aumenta con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones. (Nivel 2).",
+        rareza: "Especial",
         imagen: "imagenes/espiritu-16.png",
-        obtenido: false
+        obtenido: true
       },
       {
         id: "espiritu-17",
@@ -772,7 +773,7 @@
       {
         id: "espiritu-21",
         nombre: "#21 Mar",
-        descripcion: "Regenera vida con el tiempo cuando estás en el agua. ¡Aumenta la cantidad de vida con cada subida de nivel! (Nivel 3).",
+        descripcion: "Regenera vida con el tiempo cuando estás en el agua. ¡Aumenta la cantidad de vida con cada subida de nivel! (Nivel 3 - Espíritu Dominado).",
         rareza: "Épico",
         imagen: "imagenes/espiritu-21.png",
         obtenido: true
@@ -828,10 +829,10 @@
       {
         id: "espiritu-28",
         nombre: "#28 Buscarrutas Dorado",
-        descripcion: "Revela mapas del tesoro y carteles de Se busca. ¡Aparece un mapa del tesoro al nivel máximo!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones.",
-        rareza: "Sin descubrir",
+        descripcion: "Revela mapas del tesoro y carteles de Se busca. ¡Aparece un mapa del tesoro al nivel máximo!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones. (Nivel 1).",
+        rareza: "Especial",
         imagen: "imagenes/espiritu-28.png",
-        obtenido: false
+        obtenido: true
       },
       {
         id: "espiritu-29",
@@ -884,7 +885,7 @@
       {
         id: "espiritu-35",
         nombre: "#35 Calamarín Maldito",
-        descripcion: "Despliega una bomba de humo curativa cuando tienes poca vida. ¡Reduce el tiempo de recarga y aumenta la curación con cada subida de nivel!\n\nEfecto adicional: Aumenta la probabilidad de encontrar variantes de espíritu raras, pero el agua te inflige daño. (Nivel 1).",
+        descripcion: "Despliega una bomba de humo curativa cuando tienes poca vida. ¡Reduce el tiempo de recarga y aumenta la curación con cada subida de nivel!\n\nEfecto adicional: Aumenta la probabilidad de encontrar variantes de espíritu raras, pero el agua te inflige daño. (Nivel 2).",
         rareza: "Especial",
         imagen: "imagenes/espiritu-35.png",
         obtenido: true
@@ -916,18 +917,18 @@
       {
         id: "espiritu-39",
         nombre: "#39 Lil' Flacko Maldito",
-        descripcion: "Crea una pequeña onda de choque al aterrizar que empuja a los enemigos y también anula el daño por caída. ¡Fuerza de empuje aumentada con cada subida de nivel!\n\nEfecto adicional: Aumenta la probabilidad de encontrar variantes de espíritu raras, pero el agua te inflige daño.",
-        rareza: "Sin descubrir",
+        descripcion: "Crea una pequeña onda de choque al aterrizar que empuja a los enemigos y también anula el daño por caída. ¡Fuerza de empuje aumentada con cada subida de nivel!\n\nEfecto adicional: Aumenta la probabilidad de encontrar variantes de espíritu raras, pero el agua te inflige daño. (Nivel 1).",
+        rareza: "Especial",
         imagen: "imagenes/espiritu-39.png",
-        obtenido: false
+        obtenido: true
       },
       {
         id: "espiritu-40",
         nombre: "#40 Flacko Dorado",
-        descripcion: "Crea una pequeña onda de choque al aterrizar que empuja a los enemigos y también anula el daño por caída. ¡Fuerza de empuje aumentada con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones.",
-        rareza: "Sin descubrir",
+        descripcion: "Crea una pequeña onda de choque al aterrizar que empuja a los enemigos y también anula el daño por caída. ¡Fuerza de empuje aumentada con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones. (Nivel 4).",
+        rareza: "Especial",
         imagen: "imagenes/espiritu-40.png",
-        obtenido: false
+        obtenido: true
       },
       {
         id: "espiritu-41",
@@ -964,7 +965,7 @@
       {
         id: "espiritu-45",
         nombre: "#45 Sir Óscar II",
-        descripcion: "Aumenta el daño del pico y otorga un potenciador de velocidad temporal al romperse tu escudo. ¡El daño del pico y el potenciador de velocidad aumentan con cada subida de nivel! (Nivel 1).",
+        descripcion: "Aumenta el daño del pico y otorga un potenciador de velocidad temporal al romperse tu escudo. ¡El daño del pico y el potenciador de velocidad aumentan con cada subida de nivel! (Nivel 5 - Espíritu Dominado).",
         rareza: "Legendario",
         imagen: "imagenes/espiritu-45.png",
         obtenido: true
@@ -972,7 +973,7 @@
       {
         id: "espiritu-46",
         nombre: "#46 Sir Óscar II Afortunado",
-        descripcion: "Aumenta el daño del pico y otorga un potenciador de velocidad temporal al romperse tu escudo. ¡El daño del pico y el potenciador de velocidad aumentan con cada subida de nivel!\n\nEfecto adicional: Revelar cofres cercanos. (Nivel 1).",
+        descripcion: "Aumenta el daño del pico y otorga un potenciador de velocidad temporal al romperse tu escudo. ¡El daño del pico y el potenciador de velocidad aumentan con cada subida de nivel!\n\nEfecto adicional: Revelar cofres cercanos. (Nivel 1 - Espíritu Dominado).",
         rareza: "Especial",
         imagen: "imagenes/espiritu-46.png",
         obtenido: true
@@ -988,10 +989,10 @@
       {
         id: "espiritu-48",
         nombre: "#48 Sir Óscar II Dorado",
-        descripcion: "Aumenta el daño del pico y otorga un potenciador de velocidad temporal al romperse tu escudo. ¡El daño del pico y el potenciador de velocidad aumentan con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones.",
-        rareza: "Sin descubrir",
+        descripcion: "Aumenta el daño del pico y otorga un potenciador de velocidad temporal al romperse tu escudo. ¡El daño del pico y el potenciador de velocidad aumentan con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones. (Nivel 5 - Espíritu Dominado).",
+        rareza: "Especial",
         imagen: "imagenes/espiritu-48.png",
-        obtenido: false
+        obtenido: true
       },
       {
         id: "espiritu-49",
@@ -1004,7 +1005,7 @@
       {
         id: "espiritu-50",
         nombre: "#50 Saqueacofres Afortunado",
-        descripcion: "Abrir un cofre otorga mayor velocidad de pico y velocidad de movimiento. ¡Duración aumentada con cada subida de nivel!\n\nEfecto adicional: Revelar cofres cercanos. (Nivel 1).",
+        descripcion: "Abrir un cofre otorga mayor velocidad de pico y velocidad de movimiento. ¡Duración aumentada con cada subida de nivel!\n\nEfecto adicional: Revelar cofres cercanos. (Nivel 1 - Espíritu Dominado).",
         rareza: "Especial",
         imagen: "imagenes/espiritu-50.png",
         obtenido: true
@@ -1036,26 +1037,26 @@
       {
         id: "espiritu-54",
         nombre: "#54 Mini Miku Afortunado",
-        descripcion: "Otorga un domo de la amistad al hacer un gesto con otros jugadores. ¡El tiempo de recarga se reduce con cada subida de nivel!\n\nEfecto adicional: Revelar cofres cercanos.",
-        rareza: "Sin descubrir",
+        descripcion: "Otorga un domo de la amistad al hacer un gesto con otros jugadores. ¡El tiempo de recarga se reduce con cada subida de nivel!\n\nEfecto adicional: Revelar cofres cercanos. (Nivel 1).",
+        rareza: "Especial",
         imagen: "imagenes/espiritu-54.png",
-        obtenido: false
+        obtenido: true
       },
       {
         id: "espiritu-55",
         nombre: "#55 Mini Miku Maldito",
-        descripcion: "Otorga un domo de la amistad al hacer un gesto con otros jugadores. ¡El tiempo de recarga se reduce con cada subida de nivel!\n\nEfecto adicional: Aumenta la probabilidad de encontrar variantes de espíritu raras, pero el agua te inflige daño.",
-        rareza: "Sin descubrir",
+        descripcion: "Otorga un domo de la amistad al hacer un gesto con otros jugadores. ¡El tiempo de recarga se reduce con cada subida de nivel!\n\nEfecto adicional: Aumenta la probabilidad de encontrar variantes de espíritu raras, pero el agua te inflige daño. (Nivel 1).",
+        rareza: "Especial",
         imagen: "imagenes/espiritu-55.png",
-        obtenido: false
+        obtenido: true
       },
       {
         id: "espiritu-56",
         nombre: "#56 Mini Miku Dorado",
-        descripcion: "Otorga un domo de la amistad al hacer un gesto con otros jugadores. ¡El tiempo de recarga se reduce con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones.",
-        rareza: "Sin descubrir",
+        descripcion: "Otorga un domo de la amistad al hacer un gesto con otros jugadores. ¡El tiempo de recarga se reduce con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones. (Nivel 2).",
+        rareza: "Especial",
         imagen: "imagenes/espiritu-56.png",
-        obtenido: false
+        obtenido: true
       },
       {
         id: "espiritu-57",
@@ -1144,7 +1145,7 @@
       }
 
       const badge = document.createElement("span");
-      badge.className = `badge-rareza rareza-${obtenerClaseRareza(espiritu.rareza)}`;
+      badge.className = `badge-rareza ${obtenerClaseRareza(espiritu.rareza)}`;
       badge.textContent = espiritu.rareza;
       imagenBox.appendChild(badge);
 

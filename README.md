@@ -10,8 +10,8 @@ Catálogo web responsivo y de consulta rápida para todos los espíritus de **Ca
 - **Modo solo consulta:** Interfaz limpia sin botones de edición ni formularios, diseñada para navegación y consulta ágil.
 - **Búsqueda y filtros en tiempo real:**
   - Buscador por nombre, número de espíritu o texto de habilidad.
-  - Filtro por estado: *Todos los estados*, *Solo Obtenidos (41)* o *Solo Faltantes (16)*.
-  - Filtro por rareza (*Común*, *Raro*, *Especial*, *Épico*, *Legendario*, *Mítico*).
+  - Filtro por estado: *Todos los estados*, *Solo Obtenidos* o *Solo Faltantes*.
+  - Filtro por rareza (*Común*, *Raro*, *Especial*, *Épico*, *Legendario*, *Mítico* y *Sin descubrir*).
   - Botón para limpiar filtros.
 - **Contadores en vivo:** Estadísticas globales y por sección de espíritus encontrados y faltantes.
 - **100% Responsivo:** Cuadrícula adaptable desde pantallas móviles pequeñas (1 o 2 columnas sin desbordamiento) hasta tabletas y pantallas de escritorio.
