@@ -20,6 +20,7 @@
       --acento-hover: #818cf8;
       --color-obtenido: #10b981;
       --color-faltante: #f59e0b;
+      --color-extra: #c084fc;
 
       /* Código de colores por rareza */
       --rareza-comun: #94a3b8;
@@ -132,6 +133,7 @@
 
     .stat-obtenidos .stat-numero { color: var(--color-obtenido); }
     .stat-faltantes .stat-numero { color: var(--color-faltante); }
+    .stat-extras .stat-numero { color: var(--color-extra); }
     .stat-total .stat-numero { color: var(--texto-principal); }
 
     /* =========================================================
@@ -255,6 +257,7 @@
     }
 
     .titulo-obtenidos { color: var(--color-obtenido); }
+    .titulo-extras { color: var(--color-extra); }
     .titulo-faltantes { color: var(--color-faltante); }
 
     /* =========================================================
@@ -320,6 +323,34 @@
 
     .tarjeta:hover .tarjeta-imagen-box img {
       transform: scale(1.03);
+    }
+
+    /* Estilo especial para tarjetas de Espíritus Extra */
+    .tarjeta-extra {
+      border-color: rgba(192, 132, 252, 0.45);
+      box-shadow: 0 0 18px rgba(192, 132, 252, 0.12);
+    }
+
+    .tarjeta-extra:hover {
+      border-color: rgba(251, 113, 133, 0.7);
+      box-shadow: 0 12px 28px rgba(192, 132, 252, 0.25);
+    }
+
+    .badge-extra {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #f3e8ff;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.9), rgba(236, 72, 153, 0.85));
+      border: 1px solid rgba(233, 213, 255, 0.55);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      z-index: 2;
     }
 
     /* Placeholder visual cuando no hay imagen */
@@ -444,13 +475,13 @@
         font-size: 0.88rem;
       }
       .estadisticas {
-        display: flex;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
         width: 100%;
-        justify-content: space-between;
+        gap: 10px;
       }
       .stat-caja {
-        flex: 1 1 0;
-        min-width: 80px;
+        min-width: 0;
         padding: 8px 10px;
       }
       .stat-numero {
@@ -496,6 +527,12 @@
         top: 6px;
         right: 6px;
       }
+      .badge-extra {
+        font-size: 0.62rem;
+        padding: 3px 8px;
+        top: 6px;
+        left: 6px;
+      }
     }
 
     /* Teléfonos móviles compactos (< 480px) -> 1 columna limpia */
@@ -522,20 +559,24 @@
     <header>
       <div class="titulo-bloque">
         <h1>Fortnite: Catálogo de Espíritus</h1>
-        <p>Catálogo de consulta rápida con todos los espíritus de Cazatesoros, sus rarezas, niveles, habilidades y variantes.</p>
+        <p>Catálogo completo de Cazatesoros con los 57 espíritus regulares y los 2 espíritus extra secretos, sus rarezas, niveles y habilidades.</p>
       </div>
 
       <div class="estadisticas">
         <div class="stat-caja stat-obtenidos">
-          <span class="stat-numero" id="total-obtenidos">0</span>
+          <span class="stat-numero" id="total-obtenidos">59</span>
           <span class="stat-etiqueta">Obtenidos</span>
         </div>
         <div class="stat-caja stat-faltantes">
           <span class="stat-numero" id="total-faltantes">0</span>
           <span class="stat-etiqueta">Faltantes</span>
         </div>
+        <div class="stat-caja stat-extras">
+          <span class="stat-numero" id="total-extras">2</span>
+          <span class="stat-etiqueta">Extras</span>
+        </div>
         <div class="stat-caja stat-total">
-          <span class="stat-numero" id="total-general">0</span>
+          <span class="stat-numero" id="total-general">59</span>
           <span class="stat-etiqueta">Total</span>
         </div>
       </div>
@@ -559,10 +600,12 @@
       </div>
 
       <div class="filtro-estado">
-        <select id="select-filtro-estado" aria-label="Filtrar por estado">
-          <option value="todos">Todos los estados</option>
-          <option value="obtenidos">Solo Obtenidos (51)</option>
-          <option value="faltantes">Solo Faltantes (6)</option>
+        <select id="select-filtro-estado" aria-label="Filtrar por categoría o estado">
+          <option value="todos">Todos los espíritus (59)</option>
+          <option value="obtenidos">Solo Obtenidos (59)</option>
+          <option value="regulares">Regulares (57)</option>
+          <option value="extras">Espíritus Extra (2)</option>
+          <option value="faltantes">Solo Faltantes (0)</option>
         </select>
       </div>
 
@@ -584,7 +627,16 @@
       </button>
     </div>
 
-    <!-- SECCIÓN: ESPÍRITUS OBTENIDOS -->
+    <!-- SECCIÓN: ESPÍRITUS EXTRA (SECRETOS) -->
+    <section class="seccion-lista" id="seccion-extras">
+      <div class="seccion-encabezado">
+        <h2 class="titulo-extras">Espíritus Extra</h2>
+        <span class="contador-lista" id="contador-extras">0</span>
+      </div>
+      <div class="grid-espiritus" id="lista-extras"></div>
+    </section>
+
+    <!-- SECCIÓN: ESPÍRITUS OBTENIDOS (REGULARES) -->
     <section class="seccion-lista" id="seccion-obtenidos">
       <div class="seccion-encabezado">
         <h2 class="titulo-obtenidos">Espíritus Obtenidos</h2>
@@ -797,10 +849,10 @@
       {
         id: "espiritu-24",
         nombre: "#24 Mar Dorado",
-        descripcion: "Regenera vida con el tiempo cuando estás en el agua. ¡Aumenta la cantidad de vida con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones.",
-        rareza: "Sin descubrir",
+        descripcion: "Regenera vida con el tiempo cuando estás en el agua. ¡Aumenta la cantidad de vida con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones. (Nivel 1).",
+        rareza: "Especial",
         imagen: "imagenes/espiritu-24.png",
-        obtenido: false
+        obtenido: true
       },
       {
         id: "espiritu-25",
@@ -861,10 +913,10 @@
       {
         id: "espiritu-32",
         nombre: "#32 Tintonio Pequeño Dorado",
-        descripcion: "Pesca en lugares de pesca al saltar sobre ellos y obtén botín adicional. ¡Gana más y mejores objetos al subir de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones.",
-        rareza: "Sin descubrir",
+        descripcion: "Pesca en lugares de pesca al saltar sobre ellos y obtén botín adicional. ¡Gana más y mejores objetos al subir de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones. (Nivel 5 - Espíritu Dominado).",
+        rareza: "Especial",
         imagen: "imagenes/espiritu-32.png",
-        obtenido: false
+        obtenido: true
       },
       {
         id: "espiritu-33",
@@ -949,18 +1001,18 @@
       {
         id: "espiritu-43",
         nombre: "#43 Lil' Uzi Vert Jr. Maldito",
-        descripcion: "Genera un efecto de pack de sorbos al restaurar escudo. ¡El tiempo de recarga se reduce con cada subida de nivel!\n\nEfecto adicional: Aumenta la probabilidad de encontrar variantes de espíritu raras, pero el agua te inflige daño.",
-        rareza: "Sin descubrir",
+        descripcion: "Genera un efecto de pack de sorbos al restaurar escudo. ¡El tiempo de recarga se reduce con cada subida de nivel!\n\nEfecto adicional: Aumenta la probabilidad de encontrar variantes de espíritu raras, pero el agua te inflige daño. (Nivel 2).",
+        rareza: "Especial",
         imagen: "imagenes/espiritu-43.png",
-        obtenido: false
+        obtenido: true
       },
       {
         id: "espiritu-44",
         nombre: "#44 Lil' Uzi Vert Jr. Dorado",
-        descripcion: "Genera un efecto de pack de sorbos al restaurar escudo. ¡El tiempo de recarga se reduce con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones.",
-        rareza: "Sin descubrir",
+        descripcion: "Genera un efecto de pack de sorbos al restaurar escudo. ¡El tiempo de recarga se reduce con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones. (Nivel 1).",
+        rareza: "Especial",
         imagen: "imagenes/espiritu-44.png",
-        obtenido: false
+        obtenido: true
       },
       {
         id: "espiritu-45",
@@ -1013,23 +1065,23 @@
       {
         id: "espiritu-51",
         nombre: "#51 Saqueacofres Maldito",
-        descripcion: "Abrir un cofre otorga mayor velocidad de pico y velocidad de movimiento. ¡Duración aumentada con cada subida de nivel!\n\nEfecto adicional: Aumenta la probabilidad de encontrar variantes de espíritu raras, pero el agua te inflige daño.",
-        rareza: "Sin descubrir",
+        descripcion: "Abrir un cofre otorga mayor velocidad de pico y velocidad de movimiento. ¡Duración aumentada con cada subida de nivel!\n\nEfecto adicional: Aumenta la probabilidad de encontrar variantes de espíritu raras, pero el agua te inflige daño. (Nivel 2).",
+        rareza: "Especial",
         imagen: "imagenes/espiritu-51.png",
-        obtenido: false
+        obtenido: true
       },
       {
         id: "espiritu-52",
         nombre: "#52 Saqueacofres Dorado",
-        descripcion: "Abrir un cofre otorga mayor velocidad de pico y velocidad de movimiento. ¡Duración aumentada con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones.",
-        rareza: "Sin descubrir",
+        descripcion: "Abrir un cofre otorga mayor velocidad de pico y velocidad de movimiento. ¡Duración aumentada con cada subida de nivel!\n\nEfecto adicional: Obtén PE de bonificación x3 con eliminaciones. (Nivel 2).",
+        rareza: "Especial",
         imagen: "imagenes/espiritu-52.png",
-        obtenido: false
+        obtenido: true
       },
       {
         id: "espiritu-53",
         nombre: "#53 Mini Miku",
-        descripcion: "Otorga un domo de la amistad al hacer un gesto con otros jugadores. ¡El tiempo de recarga se reduce con cada subida de nivel! (Nivel 2).",
+        descripcion: "Otorga un domo de la amistad al hacer un gesto con otros jugadores. ¡El tiempo de recarga se reduce con cada subida de nivel! (Nivel 3).",
         rareza: "Mítico",
         imagen: "imagenes/espiritu-53.png",
         obtenido: true
@@ -1045,7 +1097,7 @@
       {
         id: "espiritu-55",
         nombre: "#55 Mini Miku Maldito",
-        descripcion: "Otorga un domo de la amistad al hacer un gesto con otros jugadores. ¡El tiempo de recarga se reduce con cada subida de nivel!\n\nEfecto adicional: Aumenta la probabilidad de encontrar variantes de espíritu raras, pero el agua te inflige daño. (Nivel 1).",
+        descripcion: "Otorga un domo de la amistad al hacer un gesto con otros jugadores. ¡El tiempo de recarga se reduce con cada subida de nivel!\n\nEfecto adicional: Aumenta la probabilidad de encontrar variantes de espíritu raras, pero el agua te inflige daño. (Nivel 2).",
         rareza: "Especial",
         imagen: "imagenes/espiritu-55.png",
         obtenido: true
@@ -1065,6 +1117,24 @@
         rareza: "Legendario",
         imagen: "imagenes/espiritu-57.png",
         obtenido: true
+      },
+      {
+        id: "espiritu-58",
+        nombre: "#58 Dulces Sueños",
+        descripcion: "Otorga un objeto aleatorio por nivel y explota con botín mítico al llegar al nivel máximo. ¡El valor del botín aumenta con cada subida de nivel! (Nivel 2).",
+        rareza: "Mítico",
+        imagen: "imagenes/espiritu-58.png",
+        obtenido: true,
+        extra: true
+      },
+      {
+        id: "espiritu-59",
+        nombre: "#59 Impulso Cero",
+        descripcion: "Otorga cargas regeneradoras de Arremetida Punto cero. ¡Las cargas máximas aumentan y el tiempo de recarga disminuye con la subida de nivel! (Nivel 5 - Espíritu Dominado).",
+        rareza: "Mítico",
+        imagen: "imagenes/espiritu-59.png",
+        obtenido: true,
+        extra: true
       }
     ];
 
@@ -1074,15 +1144,19 @@
     /* =========================================================
        REFERENCIAS AL DOM
        ========================================================= */
+    const listaExtrasEl = document.getElementById("lista-extras");
     const listaObtenidosEl = document.getElementById("lista-obtenidos");
     const listaFaltantesEl = document.getElementById("lista-faltantes");
+    const seccionExtrasEl = document.getElementById("seccion-extras");
     const seccionObtenidosEl = document.getElementById("seccion-obtenidos");
     const seccionFaltantesEl = document.getElementById("seccion-faltantes");
 
     const totalObtenidosEl = document.getElementById("total-obtenidos");
     const totalFaltantesEl = document.getElementById("total-faltantes");
+    const totalExtrasEl = document.getElementById("total-extras");
     const totalGeneralEl = document.getElementById("total-general");
 
+    const contadorExtrasEl = document.getElementById("contador-extras");
     const contadorObtenidosEl = document.getElementById("contador-obtenidos");
     const contadorFaltantesEl = document.getElementById("contador-faltantes");
 
@@ -1124,7 +1198,7 @@
        ========================================================= */
     function crearTarjetaHTML(espiritu) {
       const tarjeta = document.createElement("article");
-      tarjeta.className = "tarjeta";
+      tarjeta.className = espiritu.extra ? "tarjeta tarjeta-extra" : "tarjeta";
 
       // 1. Imagen del espíritu con badge de rareza
       const imagenBox = document.createElement("div");
@@ -1142,6 +1216,13 @@
         imagenBox.appendChild(img);
       } else {
         imagenBox.appendChild(crearPlaceholderImagen());
+      }
+
+      if (espiritu.extra) {
+        const badgeExtra = document.createElement("span");
+        badgeExtra.className = "badge-extra";
+        badgeExtra.textContent = "Secreto / Extra";
+        imagenBox.appendChild(badgeExtra);
       }
 
       const badge = document.createElement("span");
@@ -1176,14 +1257,17 @@
       const rarezaSeleccionada = selectFiltroRareza.value;
 
       // Limpiamos los contenedores
+      listaExtrasEl.innerHTML = "";
       listaObtenidosEl.innerHTML = "";
       listaFaltantesEl.innerHTML = "";
 
       // Filtro por texto y rareza
       const filtrados = espiritus.filter((esp) => {
+        const etiquetasExtra = esp.extra ? "extra secreto secreta" : "";
         const coincideTexto =
           esp.nombre.toLowerCase().includes(textoBusqueda) ||
-          esp.descripcion.toLowerCase().includes(textoBusqueda);
+          esp.descripcion.toLowerCase().includes(textoBusqueda) ||
+          etiquetasExtra.includes(textoBusqueda);
 
         const coincideRareza =
           rarezaSeleccionada === "todas" || esp.rareza === rarezaSeleccionada;
@@ -1191,63 +1275,97 @@
         return coincideTexto && coincideRareza;
       });
 
-      const obtenidos = filtrados.filter((esp) => esp.obtenido);
+      const extras = filtrados.filter((esp) => esp.extra && esp.obtenido);
+      const obtenidosRegulares = filtrados.filter((esp) => !esp.extra && esp.obtenido);
       const faltantes = filtrados.filter((esp) => !esp.obtenido);
 
-      // Manejo de visualización de secciones según filtro de estado
+      // Manejo de visualización de secciones según filtro de categoría/estado
       if (estadoSeleccionado === "faltantes") {
+        seccionExtrasEl.style.display = "none";
         seccionObtenidosEl.style.display = "none";
         seccionFaltantesEl.style.display = "block";
+      } else if (estadoSeleccionado === "extras") {
+        seccionExtrasEl.style.display = "block";
+        seccionObtenidosEl.style.display = "none";
+        seccionFaltantesEl.style.display = "none";
+      } else if (estadoSeleccionado === "regulares") {
+        seccionExtrasEl.style.display = "none";
+        seccionObtenidosEl.style.display = "block";
+        seccionFaltantesEl.style.display = "none";
       } else if (estadoSeleccionado === "obtenidos") {
+        seccionExtrasEl.style.display = "block";
         seccionObtenidosEl.style.display = "block";
         seccionFaltantesEl.style.display = "none";
       } else {
+        seccionExtrasEl.style.display = "block";
         seccionObtenidosEl.style.display = "block";
         seccionFaltantesEl.style.display = "block";
       }
 
-      // Dibujar lista de Obtenidos
-      if (obtenidos.length === 0) {
-        listaObtenidosEl.innerHTML = `
+      // Dibujar lista de Espíritus Extra
+      if (extras.length === 0) {
+        listaExtrasEl.innerHTML = `
           <div class="estado-vacio">
-            No hay espíritus obtenidos que coincidan con la búsqueda o filtro seleccionado.
+            No hay espíritus extra que coincidan con la búsqueda o filtro seleccionado.
           </div>
         `;
       } else {
-        for (const esp of obtenidos) {
-          listaObtenidosEl.appendChild(crearTarjetaHTML(esp));
+        for (const esp of extras) {
+          listaExtrasEl.appendChild(crearTarjetaHTML(esp));
         }
       }
 
-      // Dibujar lista de Faltantes
-      if (faltantes.length === 0) {
-        listaFaltantesEl.innerHTML = `
+      // Dibujar lista de Obtenidos (Regulares)
+      if (obtenidosRegulares.length === 0) {
+        listaObtenidosEl.innerHTML = `
           <div class="estado-vacio">
-            No hay espíritus faltantes que coincidan con la búsqueda o filtro seleccionado.
+            No hay espíritus regulares obtenidos que coincidan con la búsqueda o filtro seleccionado.
           </div>
         `;
       } else {
-        for (const esp of faltantes) {
-          listaFaltantesEl.appendChild(crearTarjetaHTML(esp));
+        for (const esp of obtenidosRegulares) {
+          listaObtenidosEl.appendChild(crearTarjetaHTML(esp));
         }
       }
 
       // Contadores fijos globales de la colección
       const totalObtenidosFijos = espiritus.filter((e) => e.obtenido).length;
       const totalFaltantesFijos = espiritus.filter((e) => !e.obtenido).length;
+      const totalExtrasFijos = espiritus.filter((e) => e.extra).length;
+      const totalRegularesFijos = espiritus.filter((e) => !e.extra && e.obtenido).length;
+
+      // Dibujar lista de Faltantes
+      if (faltantes.length === 0) {
+        const msgFaltantes = (totalFaltantesFijos === 0 && textoBusqueda === "" && rarezaSeleccionada === "todas")
+          ? "¡Colección 100% completa! Ya conseguiste los 57 espíritus regulares y los 2 espíritus extra (59/59)."
+          : "No hay espíritus faltantes que coincidan con la búsqueda o filtro seleccionado.";
+        listaFaltantesEl.innerHTML = `<div class="estado-vacio">${msgFaltantes}</div>`;
+      } else {
+        for (const esp of faltantes) {
+          listaFaltantesEl.appendChild(crearTarjetaHTML(esp));
+        }
+      }
 
       totalObtenidosEl.textContent = totalObtenidosFijos;
       totalFaltantesEl.textContent = totalFaltantesFijos;
+      totalExtrasEl.textContent = totalExtrasFijos;
       totalGeneralEl.textContent = espiritus.length;
 
-      // Actualizar automáticamente los números del menú selector de estado
+      // Actualizar automáticamente los números del menú selector
+      const optTodos = selectFiltroEstado.querySelector('option[value="todos"]');
       const optObt = selectFiltroEstado.querySelector('option[value="obtenidos"]');
+      const optReg = selectFiltroEstado.querySelector('option[value="regulares"]');
+      const optExt = selectFiltroEstado.querySelector('option[value="extras"]');
       const optFalt = selectFiltroEstado.querySelector('option[value="faltantes"]');
+      if (optTodos) optTodos.textContent = `Todos los espíritus (${espiritus.length})`;
       if (optObt) optObt.textContent = `Solo Obtenidos (${totalObtenidosFijos})`;
+      if (optReg) optReg.textContent = `Regulares (${totalRegularesFijos})`;
+      if (optExt) optExt.textContent = `Espíritus Extra (${totalExtrasFijos})`;
       if (optFalt) optFalt.textContent = `Solo Faltantes (${totalFaltantesFijos})`;
 
       // Contadores dinámicos por sección según filtro activo
-      contadorObtenidosEl.textContent = obtenidos.length;
+      contadorExtrasEl.textContent = extras.length;
+      contadorObtenidosEl.textContent = obtenidosRegulares.length;
       contadorFaltantesEl.textContent = faltantes.length;
     }
 
